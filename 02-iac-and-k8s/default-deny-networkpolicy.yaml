@@ -1,0 +1,43 @@
+# File: k8s/base/synthetic-ehr-php-networkpolicy.yaml
+# WHY: Tvingande Compliant-K8s NetworkPolicy (sync-wave "-2") som matchar synthetic-ehr-php Deployment (sync-wave "0").
+#      Stoppar CISA AA26-281A (Curlc4.txt & SoftEther VPN C2) via strikt Default-Deny Egress.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: synthetic-ehr-php-netpol
+  namespace: synthetic-ehr
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+    sec.ehalsa.internal/guardrail: "k8s-require-networkpolicy"
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: synthetic-ehr-php
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: zone1-dmz
+      ports:
+        - protocol: TCP
+          port: 8444
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: zone4-data
+      ports:
+        - protocol: TCP
+          port: 5432

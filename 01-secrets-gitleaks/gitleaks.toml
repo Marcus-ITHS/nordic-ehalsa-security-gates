@@ -1,0 +1,42 @@
+# File: .gitleaks.toml
+# WHY: Fångar både 12-siffriga (ÅÅÅÅMMDD[-]NNNN) och 10-siffriga (ÅÅMMDD-+NNNN) svenska personnummer
+#      och samordningsnummer (dag 01-31 samt 61-91) med regel-lokala stopwords (Risk R5).
+title = "Nordic-eHealth-SecGates P01 Zero-PHI & Secret Scanning Policy"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "se-personnummer-pii"
+description = "Svenskt personnummer (10/12 siffror) eller samordningsnummer (dag 61-91) i klartext (PDL / GDPR Zero-PHI)"
+regex = '''\b(?:(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01]|6[1-9]|[78]\d|9[01])[-+]?\d{4}|\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01]|6[1-9]|[78]\d|9[01])[-+]\d{4})\b'''
+tags = ["pii", "phi", "sweden", "p01"]
+
+  [[rules.allowlists]]
+  description = "Tillåt endast Skatteverkets officiella syntetiska testpersonnummer"
+  stopwords = [
+    "19121212-1212",
+    "191212121212",
+    "121212-1212",
+    "19701063-2391",
+    "197010632391",
+    "701063-2391"
+  ]
+
+[[rules]]
+id = "hashicorp-vault-service-token"
+description = "HashiCorp Vault Service/Batch Token (hvs.* / hvb.*)"
+regex = '''\bhv[sb]\.[A-Za-z0-9_-]{20,}\b'''
+tags = ["secret", "vault", "p01"]
+
+[[rules]]
+id = "zone0-synthetic-and-gateway-api-token"
+description = "Syntetisk Zone 0 API-nyckel, OpenAI sk-proj- eller Google Gemini AIzaSy-token"
+regex = '''\b(?:syn_api_[A-Za-z0-9]{20,}|sk-proj-[A-Za-z0-9_-]{15,}|AIzaSy[A-Za-z0-9_-]{25,})\b'''
+tags = ["secret", "api-key", "zone0", "p01"]
+
+[allowlist]
+description = "Tillåt själva regelfilen"
+paths = [
+  '''^\.gitleaks\.toml$'''
+]

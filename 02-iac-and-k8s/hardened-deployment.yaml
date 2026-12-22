@@ -1,0 +1,90 @@
+# File: k8s/base/synthetic-ehr-php-deployment.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: synthetic-ehr
+  labels:
+    app.kubernetes.io/part-of: main-projekts
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: latest
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/warn: restricted
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: synthetic-ehr-php
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+  namespace: synthetic-ehr
+  labels:
+    app.kubernetes.io/name: synthetic-ehr-php
+    app.kubernetes.io/component: backend-api
+spec:
+  replicas: 1
+  revisionHistoryLimit: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: synthetic-ehr-php
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: synthetic-ehr-php
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: synthetic-ehr-php
+          image: zot.zone4.internal:5000/main-pr0jekt/synthetic-ehr-php@sha256:4b825dc642cb6eb9a060e54bf8d69288fbee49044b825dc642cb6eb9a060e54b
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http-unpriv
+              containerPort: 8081
+              protocol: TCP
+            - name: https-unpriv
+              containerPort: 8444
+              protocol: TCP
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "96Mi"
+            limits:
+              cpu: "400m"
+              memory: "192Mi"
+          volumeMounts:
+            - name: tmpfs-runtime
+              mountPath: /tmp
+            - name: tmpfs-symfony-cache
+              mountPath: /app/var/cache
+            - name: tmpfs-symfony-log
+              mountPath: /app/var/log
+      volumes:
+        - name: tmpfs-runtime
+          emptyDir:
+            medium: Memory
+            sizeLimit: 32Mi
+        - name: tmpfs-symfony-cache
+          emptyDir:
+            medium: Memory
+            sizeLimit: 64Mi
+        - name: tmpfs-symfony-log
+          emptyDir:
+            medium: Memory
+            sizeLimit: 16Mi

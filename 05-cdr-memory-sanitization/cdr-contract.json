@@ -1,0 +1,31 @@
+{
+  "contractVersion": "2026.10",
+  "targetSystems": ["journal_sys", "Vardrummet", "LabPortalen"],
+  "stagingTmpfsMount": "/dev/shm/vardrummet-cdr",
+  "maxPayloadMegabytes": 10,
+  "tools": {
+    "exiftool": "13.59",
+    "qpdf": "12.2.0",
+    "bubblewrap": "0.9.0"
+  },
+  "imagePolicy": {
+    "stripGroups": ["GPS", "EXIF", "XMP", "IPTC", "MakerNotes", "Thumbnail"],
+    "preserveClinicalTags": ["ICC_Profile", "ColorSpaceTags"],
+    "allowShellFallbacks": false
+  },
+  "pdfPolicy": {
+    "rejectPasswordProtected": true,
+    "qpdfJsonAstNullifyKeys": [
+      "/JS",
+      "/JavaScript",
+      "/OpenAction",
+      "/AA",
+      "/AcroForm",
+      "/XFA",
+      "/Launch",
+      "/EmbeddedFiles"
+    ],
+    "graftOntoEmptyCatalog": true,
+    "linearizeOutput": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "slsaSpecVersion": "1.2",
+  "predicateType": "https://slsa.dev/provenance/v1",
+  "buildStep": {
+    "name": "build-and-sbom",
+    "oidcEnabled": false,
+    "vaultTokenPresent": false
+  },
+  "signStep": {
+    "name": "sign-and-attest",
+    "oidcEnabled": true,
+    "deploymentEnvironment": "production-signing",
+    "kmsKey": "hashivault://cosign"
+  },
+  "resolvedDependencies": [
+    {
+      "uri": "git+ssh://git@ssh.bitbucket.org/ehalsa/main-projekt.git",
+      "digest": {
+        "gitCommit": "c8be362e1d96bc6b7ed24a67284b9d6045551358"
+      }
+    }
+  ],
+  "honestLevelClaim": "SLSA Build L1 verified + L2/L3 architectural readiness (no false L3 compliance claim)"
+}

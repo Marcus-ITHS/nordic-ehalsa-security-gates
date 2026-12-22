@@ -1,0 +1,74 @@
+{
+  "contractVersion": "2026.10",
+  "classification": "LAB ONLY - ZERO STATIC SECRETS",
+  "vaultVersion": "1.19.23",
+  "oidcDiscoveryUrl": "https://api.bitbucket.org/2.0/workspaces/ehalsa-synthetic-ws/pipelines-config/identity/oidc",
+  "boundIssuer": "https://api.bitbucket.org/2.0/workspaces/ehalsa-synthetic-ws/pipelines-config/identity/oidc",
+  "roles": {
+    "ci-tf-plan-readonly": {
+      "role_type": "jwt",
+      "user_claim": "sub",
+      "bound_audiences": [
+        "ari:cloud:bitbucket::workspace/11111111-2222-3333-4444-555555555555"
+      ],
+      "bound_subject": "{7fd792ca-036f-4294-81fc-0d957c4bb887}:*",
+      "bound_claims_type": "glob",
+      "token_ttl": 300,
+      "token_max_ttl": 600,
+      "token_no_default_policy": true,
+      "token_num_uses": 5,
+      "token_policies": [
+        "p07-tf-plan-readonly",
+        "p07-transit-plan-signer"
+      ]
+    },
+    "ci-tf-apply-production": {
+      "role_type": "jwt",
+      "user_claim": "sub",
+      "bound_audiences": [
+        "ari:cloud:bitbucket::workspace/11111111-2222-3333-4444-555555555555"
+      ],
+      "bound_subject": "{7fd792ca-036f-4294-81fc-0d957c4bb887}:{main}:{12345678-90ab-cdef-1234-567890abcdef}:*",
+      "bound_claims_type": "glob",
+      "token_ttl": 300,
+      "token_max_ttl": 600,
+      "token_no_default_policy": true,
+      "token_num_uses": 3,
+      "token_policies": [
+        "p07-tf-apply-mutator",
+        "p07-transit-plan-verifier"
+      ]
+    },
+    "ci-ai-pr-commenter": {
+      "role_type": "jwt",
+      "user_claim": "sub",
+      "bound_audiences": [
+        "ari:cloud:bitbucket::workspace/11111111-2222-3333-4444-555555555555"
+      ],
+      "bound_subject": "{7fd792ca-036f-4294-81fc-0d957c4bb887}:*",
+      "bound_claims_type": "glob",
+      "token_ttl": 180,
+      "token_max_ttl": 300,
+      "token_no_default_policy": true,
+      "token_num_uses": 2,
+      "token_policies": [
+        "ovp12-pr-comment-only-no-approve"
+      ]
+    }
+  },
+  "bitbucket_cloud_oidc_dr30": {
+    "runtime_cloud_version": 3,
+    "root_jwt_claims_format": "camelCase",
+    "verified_camel_case_claims": [
+      "branchName",
+      "deploymentEnvironment",
+      "deploymentEnvironmentUuid",
+      "repositoryUuid",
+      "workspaceUuid",
+      "stepUuid"
+    ],
+    "merge_queue_branch_pattern_allowed": "bitbucket-merge-queue-*",
+    "code_insights_local_proxy": "http://localhost:29418",
+    "ssh_cutover_hostname": "ssh.bitbucket.org"
+  }
+}

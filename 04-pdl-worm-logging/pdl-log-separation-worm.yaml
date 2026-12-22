@@ -1,0 +1,67 @@
+# File: config/vector/p16-PDL-Audit-pdl-worm.yaml
+# WHY: Löser REF-PDL-WORM + EHDS (EU 2025/327) genom kryptografisk klyvning vid ingest och strikt VRL-fältallowlist (. = { ... }):
+transforms:
+  sanitize_and_route_ehalsa_logs:
+    type: remap
+    inputs:
+      - k8s_application_logs
+    drop_on_error: true
+    drop_on_abort: true
+    reroute_dropped: false
+    source: |
+      hmac_key = get_env_var!("LOG_HMAC_SECRET_KEY")
+      mdr_180d_key = get_env_var!("MDR_HMAC_KEY_180D")
+
+      if .event_category == "PDL_ACCESS" {
+        if is_null(.care_unit_id) || is_null(.assignment_id) || is_null(.purpose_of_use) {
+          abort
+        }
+      }
+
+      if exists(.patient_ssn) {
+        .pii_commitment_sha3_512 = sha3(to_string!(.patient_ssn) + "|" + to_string!(.care_unit_id), variant: "SHA3-512")
+        .patient_pseudo_id = hmac(to_string!(.patient_ssn), hmac_key, algorithm: "sha256")
+        .mdr_correlation_180d_id = hmac("uid:" + to_string!(.patient_ssn), mdr_180d_key, algorithm: "sha256")
+        del(.patient_ssn)
+      }
+
+      . = {
+        "timestamp": .timestamp,
+        "event_category": .event_category,
+        "care_unit_id": .care_unit_id,
+        "assignment_id": .assignment_id,
+        "purpose_of_use": .purpose_of_use,
+        "pii_commitment_sha3_512": .pii_commitment_sha3_512,
+        "patient_pseudo_id": .patient_pseudo_id,
+        "mdr_correlation_180d_id": .mdr_correlation_180d_id
+      }
+
+sinks:
+  operational_observability_7d:
+    type: http
+    inputs:
+      - sanitize_and_route_ehalsa_logs
+    uri: "https://telemetry-ingest.ehalsa.internal/v1/logs"
+    retention_days: 7
+    phi_allowed: false
+
+  s3_worm_sink_a_sala_pdl_5y:
+    type: aws_s3
+    inputs:
+      - sanitize_and_route_ehalsa_logs
+    endpoint: "https://minio-worm.ehalsa.internal:9000"
+    bucket: "compliance-pdl-PDL-Audit-worm-5yr"
+    object_lock_mode: "COMPLIANCE"
+    retention_days: 1826
+    day_1826_crypto_shredding: true
+    mcffs_2026_8_correlation_days: 180
+
+  s3_worm_sink_b_nmi_ehds_10y:
+    type: aws_s3
+    inputs:
+      - sanitize_and_route_ehalsa_logs
+    endpoint: "https://minio-worm.ehalsa.internal:9000"
+    bucket: "compliance-nmi-ehds-evidence-worm-10yr"
+    object_lock_mode: "COMPLIANCE"
+    retention_days: 3650
+    rfc4998_mldsa65_sealed: true

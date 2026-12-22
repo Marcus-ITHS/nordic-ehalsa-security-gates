@@ -1,0 +1,47 @@
+{
+  "distSpecVersion": "1.1.0",
+  "storage": {
+    "rootDirectory": "/var/lib/zot/registry",
+    "dedupe": true,
+    "hydrateBlobOnRead": false,
+    "gc": true,
+    "gcDelay": "2h",
+    "gcTimeWindow": "01:00-05:00",
+    "retention": {
+      "dryRun": false,
+      "delay": "24h",
+      "policies": [
+        {
+          "repositories": ["platform/**", "workloads/**", "main-pr0jekt/**"],
+          "deleteReferrers": true,
+          "deleteUntagged": true,
+          "keepTags": [
+            {
+              "patterns": ["^sha256-[a-f0-9]{64}\\.(sig|att|sbom)$"]
+            },
+            {
+              "patterns": ["^v[0-9]+\\.[0-9]+\\.[0-9]+(-[a-zA-Z0-9._-]+)?$", "^release-.*$"],
+              "mostRecentlyPushedCount": 30,
+              "pulledWithin": "2160h",
+              "pushedWithin": "2160h"
+            }
+          ],
+          "keepUntagged": {
+            "mostRecentlyPushedCount": 25,
+            "pulledWithin": "720h",
+            "pushedWithin": "720h"
+          }
+        }
+      ]
+    }
+  },
+  "http": {
+    "address": "0.0.0.0",
+    "port": "5000",
+    "tls": {
+      "cert": "/etc/zot/tls/tls.crt",
+      "key": "/etc/zot/tls/tls.key",
+      "cacert": "/etc/zot/tls/ca.crt"
+    }
+  }
+}

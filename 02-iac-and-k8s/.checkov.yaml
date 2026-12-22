@@ -1,0 +1,12 @@
+# File: .checkov.yaml
+branch: main
+compact: true
+quiet: true
+soft-fail: false
+framework:
+  - terraform
+  - kubernetes
+  - secrets
+  - dockerfile
+output:
+  - cli

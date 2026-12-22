@@ -1,0 +1,67 @@
+# File: config/tetragon/p17-php2shell-virtual-patch.yaml
+# WHY: Cilium Tetragon v1.7.1 eBPF Runtime Containment för:
+#      - PHP2Shell (CVE-2026-109618 OOM RCE & CVE-2026-109619 Stale Global State RCE)
+#      - CISA Advisory AA26-281A (Curlc4.txt T1074.001 data staging, 'crypto' process renaming & SoftEther VPN T1133)
+apiVersion: cilium.io/v1alpha1
+kind: TracingPolicyNamespaced
+metadata:
+  name: p17-php2shell-and-cisa-aa26-281a-containment
+  namespace: synthetic-ehr
+  annotations:
+    security.ehalsa.internal/cves: "CVE-2026-109618,CVE-2026-109619,GH-24488"
+    security.ehalsa.internal/cisa-advisory: "AA26-281A"
+    security.ehalsa.internal/mitre-techniques: "T1190,T1059.004,T1074.001,T1036.005,T1133"
+spec:
+  kprobes:
+    - call: "security_bprm_check"
+      syscall: false
+      args:
+        - index: 0
+          type: "linux_binprm"
+      selectors:
+        - matchBinaries:
+            - operator: "In"
+              values:
+                - "/bin/sh"
+                - "/bin/bash"
+                - "/usr/bin/curl"
+                - "/usr/bin/wget"
+                - "/usr/bin/vpnclient"
+                - "/usr/bin/vpncmd"
+                - "/usr/bin/crypto"
+          matchActions:
+            - action: Sigkill
+    - call: "security_file_permission"
+      syscall: false
+      args:
+        - index: 0
+          type: "file"
+        - index: 1
+          type: "int"
+      selectors:
+        - matchArgs:
+            - index: 0
+              operator: "Postfix"
+              values:
+                - "Curlc4.txt"
+                - "curlc4.txt"
+                - ".sess.zip"
+                - "001.gif"
+                - "Css.js"
+                - "M2k.js"
+                - ".phtml"
+          matchActions:
+            - action: Sigkill
+    - call: "tcp_connect"
+      syscall: false
+      args:
+        - index: 0
+          type: "sock"
+      selectors:
+        - matchParentBinaries:
+            - operator: "In"
+              values:
+                - "/usr/local/sbin/php-fpm"
+                - "/usr/sbin/php-fpm8.3"
+          matchActions:
+            - action: Sigkill

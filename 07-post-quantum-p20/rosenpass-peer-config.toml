@@ -1,0 +1,12 @@
+# File: config/rosenpass/rosenpass-peer-config.toml
+# PROJECT_20: Hybrid Post-Quantum Key Exchange (Classic McEliece 460896 + Kyber-768)
+# Rotates WireGuard Pre-Shared Key (PSK) on interface wt0 every 120 seconds [LAB ONLY]
+listen = ["127.0.0.1:9999"]
+verbosity = "Quiet"
+public_key = "/etc/rosenpass/pqpk.bin"
+secret_key = "/etc/rosenpass/pqsk.bin"
+
+[[peers]]
+public_key = "/etc/rosenpass/peers/machine-a-pqpk.bin"
+endpoint = "100.96.0.10:9999"
+wg = { interface = "wt0", peer = "MACHINE_A_WG_PUBKEY_PLACEHOLDER", key_rotation_interval = 120 }

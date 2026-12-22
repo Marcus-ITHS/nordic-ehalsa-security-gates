@@ -1,0 +1,38 @@
+# File: p20/envoy-pqc.yaml
+# WHY: Envoy TLS 1.3 X25519MLKEM768 & JWT-before-ExtAuthz (failure_mode_allow: false) filter chain.
+static_resources:
+  listeners:
+  - name: synthetic_ehr_pqc_ingress
+    address:
+      socket_address:
+        address: 127.0.0.1
+        port_value: 8443
+    filter_chains:
+    - transport_socket:
+        name: envoy.transport_sockets.tls
+        typed_config:
+          '@type': type.googleapis.com/envoy.extensions.transport_sockets.tls.v3.DownstreamTlsContext
+          common_tls_context:
+            tls_params:
+              tls_minimum_protocol_version: TLSv1_3
+              tls_maximum_protocol_version: TLSv1_3
+              ecdh_curves:
+              - X25519MLKEM768
+            tls_certificates:
+            - certificate_chain:
+                filename: /tmp/p20-certs/server.crt
+              private_key:
+                filename: /tmp/p20-certs/server.key
+http_filters:
+- name: envoy.filters.http.jwt_authn
+  typed_config:
+    '@type': type.googleapis.com/envoy.extensions.filters.http.jwt_authn.v3.JwtAuthentication
+- name: envoy.filters.http.ext_authz
+  typed_config:
+    '@type': type.googleapis.com/envoy.extensions.filters.http.ext_authz.v3.ExtAuthz
+    failure_mode_allow: false
+tls_params:
+  tls_minimum_protocol_version: TLSv1_3
+  tls_maximum_protocol_version: TLSv1_3
+  ecdh_curves:
+  - X25519MLKEM768

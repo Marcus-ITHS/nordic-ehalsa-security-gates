@@ -1,0 +1,25 @@
+# File: k8s/kyverno/p15-hybrid-image-and-pss-policy.yaml
+# WHY: P15 Kyverno v1.19.1 Hybrid Admission Policy + Compliant Kubernetes Argo CD Sync-Wave (-5..0)
+#      och Velero #1766 DR Restore ordering (utan toppnivå-matchConditions enligt kyverno#15832).
+apiVersion: policies.kyverno.io/v1alpha1
+kind: ValidatingPolicy
+metadata:
+  name: enforce-restricted-pss-and-sha256-digests
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+    kyverno.ehalsa.internal/min-version: "1.19.1"
+    kyverno.ehalsa.internal/issue-17109-hybrid-preverify: "enabled"
+    kyverno.ehalsa.internal/issue-15832-no-top-matchconditions: "enforced"
+    sec.ehalsa.internal/velero-1766-restore-wave-order: "-5:crd,-4:rbac,-3:exception-mutate,-2:netpol,-1:vpol,0:workload"
+spec:
+  validationActions:
+    - Deny
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["apps"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["deployments"]
+  validations:
+    - expression: "object.spec.template.spec.containers.all(c, c.image.contains('@sha256:')) && object.spec.template.spec.containers.all(c, has(c.securityContext) && c.securityContext.readOnlyRootFilesystem == true)"
+      message: "Fail-Closed P15: Containers must be pinned by @sha256 digest and enforce Restricted PSS (readOnlyRootFilesystem: true)."

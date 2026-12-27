@@ -1,5 +1,7 @@
 # Nordic eHealth Security Gates — Reference Architecture Lab
 
+[![Security Gates CI](https://github.com/Marcus-ITHS/nordic-ehalsa-security-gates/actions/workflows/ci.yml/badge.svg)](https://github.com/Marcus-ITHS/nordic-ehalsa-security-gates/actions/workflows/ci.yml)
+
 > **Scope & Data Hygiene:** `[LAB ONLY]` — 100% synthetic reference architecture (`0% real patient data`). Uses exclusively official Swedish test identifiers (`19121212-1212`, `19701063-2391`) and RFC 6761 / RFC 5737 test domains & IPs.
 
 A modular, fail-closed **IT Security & Compliance-as-Code** reference lab mapping concrete technical security controls to **Swedish Cybersäkerhetslagen (SFS 2025:1506 / MCFFS 2026:11 & 2026:8)**, **ISO/IEC 27001:2022**, **GDPR**, and **Patientdatalagen (PDL)**.

@@ -8,5 +8,5 @@ secret_key = "/etc/rosenpass/pqsk.bin"
 
 [[peers]]
 public_key = "/etc/rosenpass/peers/machine-a-pqpk.bin"
-endpoint = "100.96.0.10:9999"
+endpoint = "198.51.100.10:9999"
 wg = { interface = "wt0", peer = "MACHINE_A_WG_PUBKEY_PLACEHOLDER", key_rotation_interval = 120 }

@@ -1,0 +1,197 @@
+{
+  "assessment-results": {
+    "uuid": "f1000000-0000-4000-8000-000000000001",
+    "metadata": {
+      "title": "Nordic eHealth Security Gates \u2014 Synthetic OSCAL v1.1.3 Assessment Results [LAB ONLY]",
+      "last-modified": "2026-12-28T10:00:00Z",
+      "version": "1.0.0",
+      "oscal-version": "1.1.3"
+    },
+    "import-ap": {
+      "href": "#synthetic-assessment-plan"
+    },
+    "results": [
+      {
+        "uuid": "f2000000-0000-4000-8000-000000000001",
+        "title": "CI Fail-Closed Verification Run",
+        "description": "100% synthetic reference lab verification results (evidence-support only).",
+        "start": "2026-12-28T10:00:00Z",
+        "reviewed-controls": {
+          "control-selections": [
+            {
+              "include-controls": [
+                {
+                  "control-id": "GATE-01-SECRETS-GITLEAKS"
+                },
+                {
+                  "control-id": "GATE-02-IAC-K8S-KYVERNO"
+                },
+                {
+                  "control-id": "GATE-03-EBPF-RUNTIME"
+                },
+                {
+                  "control-id": "GATE-04-PDL-WORM-LOGGING"
+                },
+                {
+                  "control-id": "GATE-05-CDR-SANITIZATION"
+                },
+                {
+                  "control-id": "GATE-06-SUPPLY-CHAIN-VEX"
+                },
+                {
+                  "control-id": "GATE-07-POST-QUANTUM-PQC"
+                },
+                {
+                  "control-id": "GATE-08-OSCAL-EVIDENCE"
+                },
+                {
+                  "control-id": "GATE-09-STRIDE-THREAT-MODEL"
+                },
+                {
+                  "control-id": "GATE-10-PDL-SIEM-DETECTION"
+                },
+                {
+                  "control-id": "GATE-11-SAMBI-OIDC-IAM"
+                }
+              ]
+            }
+          ]
+        },
+        "findings": [
+          {
+            "uuid": "a0000000-0000-4000-8000-000000000001",
+            "title": "Synthetic CI Gate Verification: GATE-01-SECRETS-GITLEAKS",
+            "description": "[LAB ONLY] Automated fail-closed verification for GATE-01-SECRETS-GITLEAKS.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "GATE-01-SECRETS-GITLEAKS",
+              "status": {
+                "state": "satisfied"
+              }
+            }
+          },
+          {
+            "uuid": "a0000000-0000-4000-8000-000000000002",
+            "title": "Synthetic CI Gate Verification: GATE-02-IAC-K8S-KYVERNO",
+            "description": "[LAB ONLY] Automated fail-closed verification for GATE-02-IAC-K8S-KYVERNO.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "GATE-02-IAC-K8S-KYVERNO",
+              "status": {
+                "state": "satisfied"
+              }
+            }
+          },
+          {
+            "uuid": "a0000000-0000-4000-8000-000000000003",
+            "title": "Synthetic CI Gate Verification: GATE-03-EBPF-RUNTIME",
+            "description": "[LAB ONLY] Automated fail-closed verification for GATE-03-EBPF-RUNTIME.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "GATE-03-EBPF-RUNTIME",
+              "status": {
+                "state": "satisfied"
+              }
+            }
+          },
+          {
+            "uuid": "a0000000-0000-4000-8000-000000000004",
+            "title": "Synthetic CI Gate Verification: GATE-04-PDL-WORM-LOGGING",
+            "description": "[LAB ONLY] Automated fail-closed verification for GATE-04-PDL-WORM-LOGGING.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "GATE-04-PDL-WORM-LOGGING",
+              "status": {
+                "state": "satisfied"
+              }
+            }
+          },
+          {
+            "uuid": "a0000000-0000-4000-8000-000000000005",
+            "title": "Synthetic CI Gate Verification: GATE-05-CDR-SANITIZATION",
+            "description": "[LAB ONLY] Automated fail-closed verification for GATE-05-CDR-SANITIZATION.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "GATE-05-CDR-SANITIZATION",
+              "status": {
+                "state": "satisfied"
+              }
+            }
+          },
+          {
+            "uuid": "a0000000-0000-4000-8000-000000000006",
+            "title": "Synthetic CI Gate Verification: GATE-06-SUPPLY-CHAIN-VEX",
+            "description": "[LAB ONLY] Automated fail-closed verification for GATE-06-SUPPLY-CHAIN-VEX.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "GATE-06-SUPPLY-CHAIN-VEX",
+              "status": {
+                "state": "satisfied"
+              }
+            }
+          },
+          {
+            "uuid": "a0000000-0000-4000-8000-000000000007",
+            "title": "Synthetic CI Gate Verification: GATE-07-POST-QUANTUM-PQC",
+            "description": "[LAB ONLY] Automated fail-closed verification for GATE-07-POST-QUANTUM-PQC.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "GATE-07-POST-QUANTUM-PQC",
+              "status": {
+                "state": "satisfied"
+              }
+            }
+          },
+          {
+            "uuid": "a0000000-0000-4000-8000-000000000008",
+            "title": "Synthetic CI Gate Verification: GATE-08-OSCAL-EVIDENCE",
+            "description": "[LAB ONLY] Automated fail-closed verification for GATE-08-OSCAL-EVIDENCE.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "GATE-08-OSCAL-EVIDENCE",
+              "status": {
+                "state": "satisfied"
+              }
+            }
+          },
+          {
+            "uuid": "a0000000-0000-4000-8000-000000000009",
+            "title": "Synthetic CI Gate Verification: GATE-09-STRIDE-THREAT-MODEL",
+            "description": "[LAB ONLY] Automated fail-closed verification for GATE-09-STRIDE-THREAT-MODEL.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "GATE-09-STRIDE-THREAT-MODEL",
+              "status": {
+                "state": "satisfied"
+              }
+            }
+          },
+          {
+            "uuid": "a0000000-0000-4000-8000-000000000010",
+            "title": "Synthetic CI Gate Verification: GATE-10-PDL-SIEM-DETECTION",
+            "description": "[LAB ONLY] Automated fail-closed verification for GATE-10-PDL-SIEM-DETECTION.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "GATE-10-PDL-SIEM-DETECTION",
+              "status": {
+                "state": "satisfied"
+              }
+            }
+          },
+          {
+            "uuid": "a0000000-0000-4000-8000-000000000011",
+            "title": "Synthetic CI Gate Verification: GATE-11-SAMBI-OIDC-IAM",
+            "description": "[LAB ONLY] Automated fail-closed verification for GATE-11-SAMBI-OIDC-IAM.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "GATE-11-SAMBI-OIDC-IAM",
+              "status": {
+                "state": "satisfied"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

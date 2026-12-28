@@ -1,0 +1,79 @@
+<!-- File: 10-infosec-baseline-and-siem/wazuh-pdl-rules.xml -->
+<!-- WHY: Synthetic Wazuh v4.14.9 correlation rules for Swedish PDL (2008:355) & HSLF-FS 2025:57 over pseudonymized audit logs (0% plaintext PHI). -->
+<group name="sweden_ehealth,pdl_2008_355,hslffs_2025_57,">
+
+  <rule id="100500" level="3">
+    <decoded_as>json</decoded_as>
+    <field name="event.dataset">^ehealth\.pdl\.audit$</field>
+    <description>eHealth PDL Audit Event: $(event.action) by $(actor_pseudo_id)</description>
+    <group>pdl_audit_base,</group>
+  </rule>
+
+  <rule id="100501" level="3">
+    <if_sid>100500</if_sid>
+    <field name="event.action">^JOURNAL_READ$|^JOURNAL_LOOKUP$|^RPM_RECORD_VIEW$</field>
+    <description>PDL Journal Access by $(actor_pseudo_id) at care unit $(care_unit_id)</description>
+    <group>pdl_journal_lookup,</group>
+  </rule>
+
+  <rule id="100510" level="12" frequency="10" timeframe="300" ignore="60">
+    <if_matched_sid>100501</if_matched_sid>
+    <same_field>actor_pseudo_id</same_field>
+    <different_field>patient_pseudo_id</different_field>
+    <description>PDL / HSLF-FS 2025:57 (4 kap. 9b §) CRITICAL: High-velocity anomalous journal lookups across distinct patient_pseudo_id hashes within 5m</description>
+    <mitre><id>T1078</id><id>T1213</id></mitre>
+    <group>insider_threat,snokning,pdl_violation,gdpr_art32,</group>
+  </rule>
+
+  <rule id="100520" level="11">
+    <if_sid>100500</if_sid>
+    <field name="assignment_id">^NONE$|^NULL$|^UNDEFINED$|^$</field>
+    <description>PDL / HSLF-FS 2025:57 (4 kap. 2b &amp; 9a §§) ALERT: Journal access with missing assignment_id</description>
+    <mitre><id>T1078</id></mitre>
+    <group>unauthorized_access,missing_assignment,pdl_violation,</group>
+  </rule>
+
+  <rule id="100521" level="11">
+    <if_sid>100501</if_sid>
+    <list field="assignment_id" lookup="not_match_key">etc/lists/active_hsa_assignments</list>
+    <description>PDL / HSLF-FS 2025:57 (4 kap. 2b §) ALERT: Unverified or revoked HSA assignment_id</description>
+    <mitre><id>T1078</id></mitre>
+    <group>unauthorized_access,invalid_assignment,pdl_violation,</group>
+  </rule>
+
+  <rule id="100522" level="11">
+    <if_sid>100501</if_sid>
+    <list field="actor_care_unit_pair" lookup="not_match_key">etc/lists/authorized_actor_care_units</list>
+    <field name="access_context.active_choice_confirmed">^false$</field>
+    <description>PDL / HSLF-FS 2025:57 (4 kap. 4 &amp; 9a §§) ALERT: Cross-care-unit access without confirmed active choice</description>
+    <mitre><id>T1078</id></mitre>
+    <group>unauthorized_access,cross_unit_violation,pdl_violation,</group>
+  </rule>
+
+  <rule id="100530" level="8">
+    <if_sid>100500</if_sid>
+    <field name="event.action">^EMERGENCY_BREAK_GLASS$|^NODOPPNING_SPARR_FORCERING$</field>
+    <field name="break_glass.is_emergency">^true$</field>
+    <description>PDL / HSLF-FS 2025:57 (4 kap. 8 &amp; 9b §§) NOTICE: Emergency break-glass invoked</description>
+    <group>break_glass_invoked,pdl_audit,</group>
+  </rule>
+
+  <rule id="100532" level="13">
+    <if_sid>100500</if_sid>
+    <field name="event.action">^ORPHANED_BREAK_GLASS_TIMEOUT$</field>
+    <field name="break_glass.followup_verified">^false$</field>
+    <description>PDL 4 kap. 5 § / HSLF-FS 2025:57 CRITICAL: Emergency break-glass expired without clinical follow-up</description>
+    <mitre><id>T1078</id><id>T1562</id></mitre>
+    <group>insider_threat,orphaned_break_glass,pdl_violation,</group>
+  </rule>
+
+  <rule id="100533" level="13" frequency="3" timeframe="900">
+    <if_matched_sid>100530</if_matched_sid>
+    <same_field>actor_pseudo_id</same_field>
+    <different_field>patient_pseudo_id</different_field>
+    <description>PDL / HSLF-FS 2025:57 CRITICAL: Burst of >=3 emergency break-glass overrides across distinct patients in 15m</description>
+    <mitre><id>T1078</id><id>T1562</id></mitre>
+    <group>insider_threat,break_glass_abuse,pdl_violation,</group>
+  </rule>
+
+</group>

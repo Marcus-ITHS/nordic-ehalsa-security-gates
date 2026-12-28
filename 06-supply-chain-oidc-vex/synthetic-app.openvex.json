@@ -1,0 +1,56 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://nordic-ehealth.internal/vex/2026/synthetic-rpm-v1",
+  "author": "Platform Security Engineer <platform-security@nordic-ehealth.internal>",
+  "role": "Human-in-the-Loop PSIRT Reviewer",
+  "timestamp": "2026-12-28T10:00:00Z",
+  "last_updated": "2026-12-28T10:00:00Z",
+  "version": 1,
+  "tooling": "vexctl / syft (synthetic-lab)",
+  "statements": [
+    {
+      "@id": "https://nordic-ehealth.internal/vex/statements/stmt-001",
+      "vulnerability": {
+        "name": "CVE-2025-49001",
+        "description": "Synthetic lab example: optional XML stylesheet parser issue in transitive library."
+      },
+      "timestamp": "2026-12-28T10:00:00Z",
+      "products": [
+        {
+          "@id": "pkg:oci/synthetic-ehealth-api@sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libxslt1.1@1.1.35-1?arch=amd64"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "XSLT parsing is disabled at build and runtime; clinical endpoints exclusively validate strict JSON/FHIR schemas.",
+      "status_notes": "REVIEW_DUE=2027-03-20T00:00:00Z; ACTIVELY_EXPLOITED=false; IEC81001_CLASS=MAINTAINED"
+    },
+    {
+      "@id": "https://nordic-ehealth.internal/vex/statements/stmt-002",
+      "vulnerability": {
+        "name": "CVE-2025-49002",
+        "description": "Synthetic lab example: non-exploited header parsing DoS scheduled for next 21-day dependency checkpoint."
+      },
+      "timestamp": "2026-12-28T10:00:00Z",
+      "products": [
+        {
+          "@id": "pkg:oci/synthetic-ehealth-api@sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+          "subcomponents": [
+            {
+              "@id": "pkg:pypi/example-http-parser@1.4.2"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Compensating ingress header-size limit enforced at API gateway; dependency upgrade scheduled in 21-day checkpoint.",
+      "action_statement_timestamp": "2026-12-28T10:00:00Z",
+      "status_notes": "SLA_DEADLINE=2027-01-15T00:00:00Z; ACTIVELY_EXPLOITED=false; IEC81001_CLASS=MAINTAINED"
+    }
+  ]
+}

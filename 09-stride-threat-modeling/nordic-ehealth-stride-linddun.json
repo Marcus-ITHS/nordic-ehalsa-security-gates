@@ -1,0 +1,214 @@
+{
+  "version": "2.6.2",
+  "summary": {
+    "title": "Nordic eHealth Cloud & RPM Reference Architecture — STRIDE + LINDDUN Threat Model [LAB ONLY]",
+    "owner": "Platform & Information Security Reference Lab",
+    "description": "Clean-room Threat-Modeling-as-Code (TMaC) specification in OWASP Threat Dragon v2.6.2 format bound to 08-oscal-compliance/control-map.json and NIST OSCAL v1.1.3.",
+    "id": 202612
+  },
+  "detail": {
+    "contributors": [
+      {
+        "name": "Marcus Österlind"
+      }
+    ],
+    "reviewer": "Synthetic Security Baseline Review",
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "Nordic eHealth Multi-Zone Trust Boundaries (STRIDE + LINDDUN)",
+        "diagramType": "STRIDE",
+        "version": "2.6.2",
+        "cells": [
+          {
+            "id": "c0000000-0000-4000-8000-000000000001",
+            "type": "tm.Actor",
+            "shape": "actor",
+            "hasOpenThreats": false,
+            "data": {
+              "name": "Developer & CI Supply Chain (Zone 0-1)",
+              "zoneId": "ZONE-0-DEV",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "t0000000-0000-4000-8000-000000000001",
+                  "title": "PHI/secret commit or unverified dependency promotion",
+                  "type": "Tampering",
+                  "modelType": "STRIDE",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "mitigation": "Enforce Zero-PHI Gitleaks [GATE-01-SECRETS-GITLEAKS] and Cosign/SLSA/OpenVEX supply-chain checks [GATE-06-SUPPLY-CHAIN-VEX].",
+                  "controlTags": [
+                    "GATE-01-SECRETS-GITLEAKS",
+                    "GATE-06-SUPPLY-CHAIN-VEX"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "c0000000-0000-4000-8000-000000000002",
+            "type": "tm.Process",
+            "shape": "process",
+            "hasOpenThreats": false,
+            "data": {
+              "name": "OIDC / SAMBI Identity Broker & AI Delegation Gateway (Zone 2)",
+              "zoneId": "ZONE-2-IAM",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "t0000000-0000-4000-8000-000000000002",
+                  "title": "Clinician session hijacking or AI agent impersonation without act-claim",
+                  "type": "Spoofing",
+                  "modelType": "STRIDE",
+                  "status": "Mitigated",
+                  "severity": "Critical",
+                  "mitigation": "Enforce RFC 9700/OAuth 2.1 S256+DPoP/mTLS, RFC 8693 act-claim delegation, SAMBI Amendments 7-8, ForceAuthn and fail-closed OCSP [GATE-11-SAMBI-OIDC-IAM].",
+                  "controlTags": [
+                    "GATE-11-SAMBI-OIDC-IAM"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "c0000000-0000-4000-8000-000000000003",
+            "type": "tm.Process",
+            "shape": "process",
+            "hasOpenThreats": false,
+            "data": {
+              "name": "Clinical API & Kubernetes Workload Cluster (Zone 3)",
+              "zoneId": "ZONE-3-WORKLOAD",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "t0000000-0000-4000-8000-000000000003",
+                  "title": "Container escape, subshell RCE, or poisoned clinical attachment",
+                  "type": "Elevation of privilege",
+                  "modelType": "STRIDE",
+                  "status": "Mitigated",
+                  "severity": "Critical",
+                  "mitigation": "Enforce Restricted PSS & Kyverno Deny [GATE-02-IAC-K8S-KYVERNO], Tetragon eBPF Sigkill [GATE-03-EBPF-RUNTIME], and RAM-only CDR [GATE-05-CDR-SANITIZATION].",
+                  "controlTags": [
+                    "GATE-02-IAC-K8S-KYVERNO",
+                    "GATE-03-EBPF-RUNTIME",
+                    "GATE-05-CDR-SANITIZATION"
+                  ]
+                },
+                {
+                  "id": "t0000000-0000-4000-8000-000000000004",
+                  "title": "Unmonitored clinical service outage breaching 1h NIS2/MCFFS threshold",
+                  "type": "Denial of service",
+                  "modelType": "STRIDE",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "mitigation": "Enforce 45m MCFFS 2026:8 pre-escalation monitoring [GATE-10-PDL-SIEM-DETECTION] and hardened Velero restore policies [GATE-02-IAC-K8S-KYVERNO].",
+                  "controlTags": [
+                    "GATE-10-PDL-SIEM-DETECTION",
+                    "GATE-02-IAC-K8S-KYVERNO"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "c0000000-0000-4000-8000-000000000004",
+            "type": "tm.Store",
+            "shape": "store",
+            "hasOpenThreats": false,
+            "data": {
+              "name": "PDL WORM Audit Store & SIEM (Zone 4)",
+              "zoneId": "ZONE-4-AUDIT",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "t0000000-0000-4000-8000-000000000005",
+                  "title": "Audit log repudiation, insider snooping, or LINDDUN identifiability",
+                  "type": "Repudiation",
+                  "modelType": "STRIDE",
+                  "status": "Mitigated",
+                  "severity": "Critical",
+                  "mitigation": "Enforce 5y/10y S3 WORM log separation [GATE-04-PDL-WORM-LOGGING], PDL SIEM anomaly rules [GATE-10-PDL-SIEM-DETECTION], and OSCAL/ERS integrity [GATE-08-OSCAL-EVIDENCE].",
+                  "controlTags": [
+                    "GATE-04-PDL-WORM-LOGGING",
+                    "GATE-10-PDL-SIEM-DETECTION",
+                    "GATE-08-OSCAL-EVIDENCE"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "f0000000-0000-4000-8000-000000000001",
+            "type": "tm.Flow",
+            "shape": "flow",
+            "source": {
+              "id": "c0000000-0000-4000-8000-000000000002"
+            },
+            "target": {
+              "id": "c0000000-0000-4000-8000-000000000003"
+            },
+            "data": {
+              "name": "Clinical API & RPM Ingress Flow [TLS 1.3 X25519MLKEM768]",
+              "protocol": "TLS 1.3 (mTLS)",
+              "isEncrypted": true,
+              "crossesTrustBoundary": true,
+              "containsClinicalPII": true,
+              "cryptoMechanism": "X25519MLKEM768",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "t0000000-0000-4000-8000-000000000006",
+                  "title": "Harvest-Now-Decrypt-Later interception across clinical trust boundary",
+                  "type": "Information disclosure",
+                  "modelType": "STRIDE",
+                  "status": "Mitigated",
+                  "severity": "Critical",
+                  "mitigation": "Enforce Hybrid Post-Quantum TLS 1.3 X25519MLKEM768 [GATE-07-POST-QUANTUM-PQC].",
+                  "controlTags": [
+                    "GATE-07-POST-QUANTUM-PQC"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "f0000000-0000-4000-8000-000000000002",
+            "type": "tm.Flow",
+            "shape": "flow",
+            "source": {
+              "id": "c0000000-0000-4000-8000-000000000003"
+            },
+            "target": {
+              "id": "c0000000-0000-4000-8000-000000000004"
+            },
+            "data": {
+              "name": "Pseudonymized PDL Audit Telemetry [HMAC-SHA3-512 over TLS 1.3]",
+              "protocol": "TLS 1.3 (mTLS)",
+              "isEncrypted": true,
+              "crossesTrustBoundary": true,
+              "containsClinicalPII": true,
+              "cryptoMechanism": "HMAC-SHA3-512",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "t0000000-0000-4000-8000-000000000007",
+                  "title": "LINDDUN Linkability of patient identifiers in operational telemetry",
+                  "type": "Linkability",
+                  "modelType": "LINDDUN",
+                  "status": "Mitigated",
+                  "severity": "Critical",
+                  "mitigation": "Enforce Vector VRL allowlist & HMAC-SHA3 pseudonymization [GATE-04-PDL-WORM-LOGGING] over PQ TLS [GATE-07-POST-QUANTUM-PQC].",
+                  "controlTags": [
+                    "GATE-04-PDL-WORM-LOGGING",
+                    "GATE-07-POST-QUANTUM-PQC"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

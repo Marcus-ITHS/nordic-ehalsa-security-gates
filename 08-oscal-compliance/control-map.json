@@ -1,0 +1,121 @@
+{
+  "schema": "nordic-ehealth.internal/control-map/v1.0",
+  "epistemicMode": "evidence-support",
+  "legalComplianceClaimed": false,
+  "oscalVersion": "1.1.3",
+  "controls": {
+    "GATE-01-SECRETS-GITLEAKS": {
+      "module": "01-secrets-gitleaks/",
+      "iso_27001_2022": [
+        "A.8.25",
+        "A.8.28"
+      ],
+      "csl_nis2_mcffs": "SFS 2025:1506 2 kap. 3 §; MCFFS 2026:11 4 kap. 5-6 §§",
+      "pdl_hslf_fs": "PDL 4 kap. 2 §; HSLF-FS 2016:40 3 kap. 15 §",
+      "mdr_iec81001_sota": "IEC 81001-5-1 §5.1.2-5.1.3 (Secure dev env)"
+    },
+    "GATE-02-IAC-K8S-KYVERNO": {
+      "module": "02-iac-and-k8s/",
+      "iso_27001_2022": [
+        "A.8.9",
+        "A.8.22",
+        "A.8.31"
+      ],
+      "csl_nis2_mcffs": "MCFFS 2026:11 4 kap. 5-6, 13, 17 §§",
+      "pdl_hslf_fs": "PDL 4 kap. 2 §; HSLF-FS 2025:57 4 kap. 2-2b §§",
+      "mdr_iec81001_sota": "MDR GSPR 17.4, 18.8; IEC 81001-5-1 §5.8"
+    },
+    "GATE-03-EBPF-RUNTIME": {
+      "module": "03-ebpf-runtime/",
+      "iso_27001_2022": [
+        "A.8.9",
+        "A.8.16"
+      ],
+      "csl_nis2_mcffs": "MCFFS 2026:11 4 kap. 20 § (Runtime monitoring)",
+      "pdl_hslf_fs": "HSLF-FS 2016:40 3 kap. 15 §",
+      "mdr_iec81001_sota": "IEC 81001-5-1 Annex E.2 (Defense-in-depth)"
+    },
+    "GATE-04-PDL-WORM-LOGGING": {
+      "module": "04-pdl-worm-logging/",
+      "iso_27001_2022": [
+        "A.8.15",
+        "A.8.31"
+      ],
+      "csl_nis2_mcffs": "MCFFS 2026:11 4 kap. 21-25 §§",
+      "pdl_hslf_fs": "PDL 4 kap. 3 §, 8 kap. 5 §; HSLF-FS 2025:57 4 kap. 9-9b §§ (5y WORM)",
+      "mdr_iec81001_sota": "GDPR Art. 5(1)(c)/(e), 25, 32"
+    },
+    "GATE-05-CDR-SANITIZATION": {
+      "module": "05-cdr-memory-sanitization/",
+      "iso_27001_2022": [
+        "A.8.7",
+        "A.8.28"
+      ],
+      "csl_nis2_mcffs": "MCFFS 2026:11 4 kap. 5-6 §§",
+      "pdl_hslf_fs": "HSLF-FS 2016:40 6 kap. (Data security)",
+      "mdr_iec81001_sota": "MDR GSPR 17.2 (Input sanitization)"
+    },
+    "GATE-06-SUPPLY-CHAIN-VEX": {
+      "module": "06-supply-chain-oidc-vex/",
+      "iso_27001_2022": [
+        "A.8.8",
+        "A.8.24",
+        "A.8.25"
+      ],
+      "csl_nis2_mcffs": "NIS2 Art. 21(2)(d)-(e); MCFFS 2026:11 4 kap. 31 § (72h patch)",
+      "pdl_hslf_fs": "HSLF-FS 2016:40 3 kap. 2 §",
+      "mdr_iec81001_sota": "IEC 81001-5-1 §4.3/ISH1:2025, §6.2; IEC 62304 §7.1.3 (SBOM+OpenVEX)"
+    },
+    "GATE-07-POST-QUANTUM-PQC": {
+      "module": "07-post-quantum-p20/",
+      "iso_27001_2022": [
+        "A.8.24"
+      ],
+      "csl_nis2_mcffs": "SFS 2025:1506 2 kap. 3 § p. 8; MCFFS 2026:11 4 kap. 25 §",
+      "pdl_hslf_fs": "HSLF-FS 2016:40 3 kap. 15 § (Transit encryption)",
+      "mdr_iec81001_sota": "RFC 4998 ERS long-term archival integrity"
+    },
+    "GATE-08-OSCAL-EVIDENCE": {
+      "module": "08-oscal-compliance/",
+      "iso_27001_2022": [
+        "A.5.35",
+        "A.8.24"
+      ],
+      "csl_nis2_mcffs": "MCFFS 2026:11 4 kap. 19 §; MCFFS 2026:12 2 kap. 5-8 §§",
+      "pdl_hslf_fs": "HSLF-FS 2025:57 4 kap. 9b § (Documented audit trail)",
+      "mdr_iec81001_sota": "MDR Annex II Technical Documentation / Single-Evidence"
+    },
+    "GATE-09-STRIDE-THREAT-MODEL": {
+      "module": "09-stride-threat-modeling/",
+      "iso_27001_2022": [
+        "A.8.27"
+      ],
+      "csl_nis2_mcffs": "MCFFS 2026:11 3 kap. 11-13 §§, 4 kap. 8 §",
+      "pdl_hslf_fs": "HSLF-FS 2025:57 4 kap. 2-2b §§ (Needs & risk analysis)",
+      "mdr_iec81001_sota": "EN ISO 14971; IEC 81001-5-1 §4.2, §7.2-7.3; MDCG 2019-16 §3.2"
+    },
+    "GATE-10-PDL-SIEM-DETECTION": {
+      "module": "10-infosec-baseline-and-siem/",
+      "iso_27001_2022": [
+        "A.5.24",
+        "A.8.15",
+        "A.8.16"
+      ],
+      "csl_nis2_mcffs": "MCFFS 2026:8 4 kap. 7 § 1a (45m/1h), 3 kap. 8 § (180d); MCFFS 2026:11 4 kap. 21-22 §§",
+      "pdl_hslf_fs": "PDL 4 kap. 1-5 §§, 8 kap. 5 §; HSLF-FS 2025:57 4 kap. 9a-10 §§",
+      "mdr_iec81001_sota": "MDR Art. 83-92 PMS & Vigilance (IMDRF A110502/C1007)"
+    },
+    "GATE-11-SAMBI-OIDC-IAM": {
+      "module": "11-sambi-oidc-iam/",
+      "iso_27001_2022": [
+        "A.5.15",
+        "A.5.16",
+        "A.8.2",
+        "A.8.5"
+      ],
+      "csl_nis2_mcffs": "MCFFS 2026:11 4 kap. 17 § (Strong auth & least privilege)",
+      "pdl_hslf_fs": "PDL 4 kap. 1-2 §§; HSLF-FS 2025:57 3 kap. 15 § (MFA); SAMBI v1.7 & Amendments 7-8",
+      "mdr_iec81001_sota": "RFC 9700 (BCP 240) / OAuth 2.1, RFC 8693 AI Delegation (act-claim)"
+    }
+  }
+}

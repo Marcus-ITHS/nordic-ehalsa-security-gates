@@ -1,0 +1,65 @@
+# File: 10-infosec-baseline-and-siem/sigma-pdl-rules.yaml
+# WHY: Portable Sigma specifications for Swedish PDL & HSLF-FS 2025:57 anomaly detection over pseudonymized logs.
+title: PDL & HSLF-FS 2025:57 High-Velocity Patient Journal Mass-Lookup
+id: 7f9c2a10-4b88-4e1a-9d32-0100510a2026
+status: stable
+description: Detects a single actor accessing >=10 distinct patient_pseudo_id hashes within 5 minutes.
+logsource:
+  product: nordic_ehealth
+  service: pdl_audit
+detection:
+  selection:
+    event.dataset: "ehealth.pdl.audit"
+    event.action:
+      - "JOURNAL_READ"
+      - "JOURNAL_LOOKUP"
+      - "RPM_RECORD_VIEW"
+    event.outcome: "success"
+  condition: selection
+level: medium
+tags:
+  - attack.initial_access
+  - attack.t1078
+  - attack.collection
+  - attack.t1213
+---
+title: PDL & HSLF-FS 2025:57 High Cardinality Distinct Patient Lookups in 5m
+id: 8a1d3b21-5c99-4f2b-8e43-0100510b2026
+status: stable
+correlation:
+  type: value_count
+  rules:
+    - 7f9c2a10-4b88-4e1a-9d32-0100510a2026
+  group-by:
+    - actor_pseudo_id
+    - care_unit_id
+  timespan: 5m
+  condition:
+    field: patient_pseudo_id
+    gte: 10
+level: critical
+---
+title: PDL & HSLF-FS 2025:57 Missing Assignment or Unauthorized Cross-Care-Unit Access
+id: 3c4e9f12-8a71-4b55-9c11-0100520a2026
+status: stable
+description: Detects patient access without an active assignment_id or outside assigned care_unit_id without active choice.
+logsource:
+  product: nordic_ehealth
+  service: pdl_audit
+detection:
+  selection_base:
+    event.dataset: "ehealth.pdl.audit"
+  filter_missing_assignment:
+    assignment_id:
+      - ""
+      - "NONE"
+      - "NULL"
+      - "UNDEFINED"
+  filter_cross_unit_no_active_choice:
+    access_context.active_choice_confirmed: false
+    actor_care_unit_mismatch: true
+  condition: selection_base and (filter_missing_assignment or filter_cross_unit_no_active_choice)
+level: high
+tags:
+  - attack.privilege_escalation
+  - attack.t1078

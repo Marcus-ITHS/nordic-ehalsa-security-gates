@@ -1,0 +1,70 @@
+{
+  "schema": "nordic-ehealth.internal/sambi-oauth21-iam-policy/v1.0",
+  "vendorNeutral": true,
+  "standards": [
+    "IETF RFC 9700 (BCP 240) / OAuth 2.1",
+    "IETF RFC 8693 (OAuth 2.0 Token Exchange — Delegation act-claim)",
+    "IETF RFC 9449 (DPoP) & RFC 8705 (mTLS)",
+    "IETF RFC 8707 (Resource Indicators) & RFC 9728",
+    "SAMBI Attributspecifikation v1.7 & Amendments 7-8",
+    "HSLF-FS 2025:57 (3 kap. 15 § MFA & 4 kap. 9a § PDL)"
+  ],
+  "oauth21Hardening": {
+    "implicitGrantEnabled": false,
+    "ropcPasswordGrantEnabled": false,
+    "pkceRequired": true,
+    "allowedPkceMethods": [
+      "S256"
+    ],
+    "phantomTokenOpaqueExternal": true,
+    "senderConstrainedExternal": "DPoP",
+    "senderConstrainedInternal": "mTLS_or_SPIFFE",
+    "maxAccessTokenTtlSeconds": 300,
+    "strictAudienceMatchRequired": true
+  },
+  "aiAgentDelegation": {
+    "allowImpersonation": false,
+    "requireActClaim": true,
+    "requireClientTypeMarker": "ai-agent",
+    "issueRefreshTokensToAgents": false,
+    "allowPersonalSithsOrHsaIdForAgents": false,
+    "systemCallCredentialType": "SITHS_FUNCTIONAL_CERTIFICATE_HSA_TJANSTETRAD",
+    "requireHumanStepUpForWrites": true
+  },
+  "sambiFederationAndRevocation": {
+    "validateSamlSignature": true,
+    "forceAuthn": true,
+    "requiredLoa": "urn:inera:siths:loa3",
+    "ocspCheckingEnabled": true,
+    "ocspFailOpen": false,
+    "crldpCheckingEnabled": false,
+    "maxSsoSessionSeconds": 3600,
+    "amendment7NoPersonnummerInOrgScope": true,
+    "amendment8ProtectedIdentityMaskValue": "SKYDDAD IDENTITET"
+  },
+  "sampleValidClinicianDelegatedToken": {
+    "iss": "https://iam.nordic-ehealth.internal",
+    "sub": "SE2321000016-CLINICIAN-0042",
+    "aud": "https://clinical-api.nordic-ehealth.internal",
+    "iat": 1798452000,
+    "exp": 1798452300,
+    "scope": "rpm:read patient_context:bound",
+    "acr": "urn:inera:siths:loa3",
+    "cnf": {
+      "jkt": "0ZcOCORZNYy-DWpqq30jZyJGHTN0d2HglBV3uiguA4I"
+    },
+    "client_type": "ai-agent",
+    "act": {
+      "sub": "spiffe://nordic-ehealth.internal/ns/ai/sa/clinical-triage-agent"
+    },
+    "employeeHsaId": "SE2321000016-CLINICIAN-0042",
+    "healthCareUnitHsaId": "SE2321000016-1001",
+    "healthCareProviderHsaId": "SE2321000016-0001",
+    "commissionPurpose": "Vård och behandling",
+    "organizationIdentifier": "urn:sambi:org:uuid:7c9e6679-7425-40de-944b-e07fc1f90ae7",
+    "hsaProtectedPerson": true,
+    "given_name": "SKYDDAD IDENTITET",
+    "family_name": "SKYDDAD IDENTITET",
+    "displayName": "SKYDDAD IDENTITET"
+  }
+}

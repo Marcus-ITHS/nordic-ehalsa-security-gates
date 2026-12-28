@@ -40,5 +40,7 @@ description = "Tillåt själva regelfilen"
 paths = [
   '''^\.gitleaks\.toml$''',
   '''^01-secrets-gitleaks/gitleaks\.toml$''',
-  '''^tests/verify_gates\.py$'''
+  '''^tests/verify_gates\.py$''',
+  '''^10-infosec-baseline-and-siem/pdl_siem_and_extract_gate\.py$''',
+  '''^11-sambi-oidc-iam/iam_sambi_oauth21_gate\.py$'''
 ]
